@@ -65,6 +65,9 @@ typings/
 .project
 .settings
 
+# Build output
+dist/
+
 # Test files
 /*.pdf
 /*.epub

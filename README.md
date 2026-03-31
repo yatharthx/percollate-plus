@@ -1,6 +1,6 @@
 <img src='./.github/percollate.svg' alt='percollate' width='200'/>
 
-<a href="https://www.npmjs.org/package/percollate"><img src="https://img.shields.io/npm/v/percollate.svg?style=flat-square&labelColor=324A97&color=black" alt="npm version"></a>
+<a href="https://www.npmjs.org/package/percollate-plus"><img src="https://img.shields.io/npm/v/percollate-plus.svg?style=flat-square&labelColor=324A97&color=black" alt="npm version"></a>
 
 Percollate is a command-line tool that turns web pages into beautifully formatted PDF, EPUB, HTML or Markdown files.
 
@@ -9,22 +9,21 @@ Percollate is a command-line tool that turns web pages into beautifully formatte
 	<figcaption style='font-style: italic'>Sample spread from the generated PDF of <a href='http://www.huevaluechroma.com/072.php'>a chapter in Dimensions of Colour</a>; rendered here in black & white for a smaller image file size.</figcaption>
 </figure>
 
--   [Installation](#installation)
--   [Usage](#usage)
-    -   [Available commands](#available-commands)
-    -   [Available options](#available-options)
--   [Recipes](#recipes)
-    -   [Basic bundling](#basic-bundling)
-    -   [Web feeds](#web-feeds)
-    -   [The `--css` option](#the---css-option)
-    -   [The `--style` option](#the---style-option)
-    -   [The `--template` option](#the---template-option)
--   [How it works](#how-it-works)
--   [Updating](#updating)
--   [Limitations](#limitations)
--   [Troubleshooting](#troubleshooting)
--   [Contributing](#contributing)
--   [See also](#see-also)
+- [Installation](#installation)
+- [Usage](#usage)
+    - [Available commands](#available-commands)
+    - [Available options](#available-options)
+- [Recipes](#recipes)
+    - [Basic bundling](#basic-bundling)
+    - [Web feeds](#web-feeds)
+    - [The `--css` option](#the---css-option)
+    - [The `--style` option](#the---style-option)
+    - [The `--template` option](#the---template-option)
+- [How it works](#how-it-works)
+- [Updating](#updating)
+- [Limitations](#limitations)
+- [Troubleshooting](#troubleshooting)
+- [See also](#see-also)
 
 ## Installation
 
@@ -44,7 +43,7 @@ There's [a packaged version](https://aur.archlinux.org/packages/nodejs-percollat
 yay -S nodejs-percollate
 ```
 
-Some Docker images are available in this [tracking issue](https://github.com/danburzo/percollate/issues/95).
+Some Docker images are available in this [tracking issue](https://github.com/yatharthx/percollate-plus/issues/95).
 
 ## Usage
 
@@ -58,10 +57,10 @@ percollate <command> [options] url [url]...
 
 The following commands are available:
 
--   `percollate pdf` produces a PDF file;
--   `percollate epub` produces an EPUB file;
--   `percollate html` produces a HTML file.
--   `percollate md` produces a Markdown file.
+- `percollate pdf` produces a PDF file;
+- `percollate epub` produces an EPUB file;
+- `percollate html` produces a HTML file.
+- `percollate md` produces a Markdown file.
 
 The operands can be URLs, paths to local files, or the `-` character which stands for `stdin` (the standard inputs).
 
@@ -183,7 +182,7 @@ const DEFAULT_MARKDOWN_OPTIONS = {
 
 #### `--unsafe`
 
-Disables some [JSDOM validations](https://github.com/jsdom/jsdom/blob/main/lib/jsdom/living/helpers/validate-names.js) that may throw an error when parsing invalid HTML pages (See [#177](https://github.com/danburzo/percollate/issues/177)).
+Disables some [JSDOM validations](https://github.com/jsdom/jsdom/blob/main/lib/jsdom/living/helpers/validate-names.js) that may throw an error when parsing invalid HTML pages (See [#177](https://github.com/yatharthx/percollate-plus/issues/177)).
 
 ## Recipes
 
@@ -268,8 +267,8 @@ percollate pdf --css "@page { size: A3 landscape }" http://example.com
 
 Similarly, you can define:
 
--   custom margins, e.g. `@page { margin: 0 }`
--   the base font size: `html { font-size: 10pt }`
+- custom margins, e.g. `@page { margin: 0 }`
+- the base font size: `html { font-size: 10pt }`
 
 #### Changing the font stacks
 
@@ -277,11 +276,13 @@ The default stylesheet includes CSS variables for the fonts used in the PDF:
 
 ```css
 :root {
-	--main-font: Palatino, 'Palatino Linotype', 'Times New Roman',
-		'Droid Serif', Times, 'Source Serif Pro', serif, 'Apple Color Emoji',
-		'Segoe UI Emoji', 'Segoe UI Symbol';
-	--alt-font: 'helvetica neue', ubuntu, roboto, noto, 'segoe ui', arial,
-		sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+	--main-font:
+		Palatino, 'Palatino Linotype', 'Times New Roman', 'Droid Serif', Times,
+		'Source Serif Pro', serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+		'Segoe UI Symbol';
+	--alt-font:
+		'helvetica neue', ubuntu, roboto, noto, 'segoe ui', arial, sans-serif,
+		'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
 	--code-font: Menlo, Consolas, monospace;
 }
 ```
@@ -344,11 +345,11 @@ Here are some common use-cases:
 
 Puppeteer can print some basic information about the page in the PDF. The following CSS class names are available for the header / footer, into which the appropriate content will be injected:
 
--   `date` — The formatted print date
--   `title` — The document title
--   `url` — document location (**Note:** this will print the path of the _temporary html_, not the original web page URL)
--   `pageNumber` — the current page number
--   `totalPages` — total pages in the document
+- `date` — The formatted print date
+- `title` — The document title
+- `url` — document location (**Note:** this will print the path of the _temporary html_, not the original web page URL)
+- `pageNumber` — the current page number
+- `totalPages` — total pages in the document
 
 > 👉 See the [Chromium source code](https://cs.chromium.org/chromium/src/components/printing/resources/print_header_footer_template_page.html) for details.
 
@@ -423,7 +424,7 @@ Using a browser to generate the PDF is a double-edged sword. On the one hand, yo
 
 ## Troubleshooting
 
-On some Linux machines you'll need to [install a few more Chrome dependencies](https://github.com/puppeteer/puppeteer/blob/master/docs/troubleshooting.md#chrome-headless-doesnt-launch) before `percollate` works correctly. (_Thanks to @ptica for [sorting it out](https://github.com/danburzo/percollate/issues/19#issuecomment-428496041)_)
+On some Linux machines you'll need to [install a few more Chrome dependencies](https://github.com/puppeteer/puppeteer/blob/master/docs/troubleshooting.md#chrome-headless-doesnt-launch) before `percollate` works correctly. (_Thanks to @ptica for [sorting it out](https://github.com/yatharthx/percollate-plus/issues/19#issuecomment-428496041)_)
 
 The `percollate pdf` command supports the `--no-sandbox` Puppeteer flag, but make sure you're [aware of the implications](https://github.com/puppeteer/puppeteer/blob/master/docs/troubleshooting.md#chrome-headless-fails-due-to-sandbox-issues) before disabling the sandbox.
 
@@ -443,22 +444,18 @@ After installation, `percollate pdf` commands can be run with the `--browser=fir
 
 At the moment, rendering PDFs with Firefox has the following limitations:
 
--   The pages can't have headers and footers, so there are no page numbers.
-
-## Contributing
-
-Contributions of all kinds are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
+- The pages can't have headers and footers, so there are no page numbers.
 
 ## See also
 
 Here are some other projects to check out if you're interested in building books using the browser:
 
--   [bindery.js](https://github.com/evnbr/bindery) ([website](https://bindery.info/))
--   [Foliojs](https://github.com/foliojs)
--   [Ketty](https://gitlab.coko.foundation/coko-org/products/ketty/ketty) ([website](https://ketty.community/))
--   [Magicbook](https://github.com/magicbookproject/magicbook)
--   [monolith](https://github.com/Y2Z/monolith)
--   [paged.js](https://github.com/pagedjs/pagedjs/) ([website](https://pagedjs.org/))
--   [Postlight Parser](https://github.com/postlight/parser)
--   [SingleFileZ](https://github.com/gildas-lormeau/SingleFileZ)
--   [weasyprint](https://github.com/Kozea/WeasyPrint) ([website](https://weasyprint.org/))
+- [bindery.js](https://github.com/evnbr/bindery) ([website](https://bindery.info/))
+- [Foliojs](https://github.com/foliojs)
+- [Ketty](https://gitlab.coko.foundation/coko-org/products/ketty/ketty) ([website](https://ketty.community/))
+- [Magicbook](https://github.com/magicbookproject/magicbook)
+- [monolith](https://github.com/Y2Z/monolith)
+- [paged.js](https://github.com/pagedjs/pagedjs/) ([website](https://pagedjs.org/))
+- [Postlight Parser](https://github.com/postlight/parser)
+- [SingleFileZ](https://github.com/gildas-lormeau/SingleFileZ)
+- [weasyprint](https://github.com/Kozea/WeasyPrint) ([website](https://weasyprint.org/))
